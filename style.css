@@ -1,1359 +1,398 @@
-/* =========================================================
-   1. MODERN CORE THEMES & DESIGN SYSTEM VARIABLES
-   ========================================================= */
+
+/* ១. ការកំណត់គ្រឹះនៃអាណាចក្រ (Global Setup) */
 :root {
-  --bg-dark: #000814;
-  --panel-bg: rgba(0, 20, 40, 0.78);
-  --panel-border: rgba(0, 255, 255, 0.28);
-  --cyan-primary: #00ffff;
-  --cyan-glow: rgba(0, 255, 255, 0.35);
-  --cyan-soft: rgba(0, 255, 255, 0.08);
-  --text-primary: #e0ffff;
-  --text-accent: #00ff88;
-  --danger-red: #ff4d4d;
-  --font-khmer: 'Kantumruy', 'Khmer OS', sans-serif;
-  --radius-lg: 20px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
-  --backdrop-blur: blur(16px);
+    --hologram-cyan: #00ffff;
+    --hologram-blue: #00a8ff;
+    --neon-glow: 0 0 15px rgba(0, 255, 255, 0.5);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --card-radius: 18px;
+    --bank-gold: #ffce00;
 }
 
-/* =========================================================
-   2. META VOICE BUTTON (INTERACTIVE CYBERPUNK HUD)
-   ========================================================= */
-.meta-voice-btn {
-  position: relative;
-  background: linear-gradient(135deg, rgba(0, 255, 255, 0.12), rgba(0, 20, 40, 0.6));
-  border: 1.5px solid var(--cyan-primary, #00ffff);
-  color: var(--cyan-primary, #00ffff);
-  padding: 11px 24px;
-  font-family: var(--font-khmer);
-  font-size: 0.92rem;
-  font-weight: 700;
-  border-radius: 50px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  backdrop-filter: var(--backdrop-blur, blur(16px));
-  -webkit-backdrop-filter: var(--backdrop-blur, blur(16px));
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px var(--cyan-glow, rgba(0, 255, 255, 0.25));
-  overflow: visible;
-  user-select: none;
+body {
+    background: #050510;
+    color: white;
+    font-family: 'Kantumruy', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at center, #0f172a 0%, #050510 100%);
 }
 
-.meta-voice-btn:hover {
-  background: var(--cyan-primary, #00ffff);
-  color: var(--bg-dark, #000814);
-  box-shadow: 0 0 30px var(--cyan-primary, #00ffff);
-  transform: translateY(-2px);
-}
-
-.meta-voice-btn:hover .icon {
-  filter: drop-shadow(0 0 4px rgba(0, 8, 20, 0.8));
-}
-
-.meta-voice-btn:active {
-  transform: translateY(0) scale(0.97);
-}
-
-.meta-voice-btn .icon {
-  font-size: 1.15rem;
-  filter: drop-shadow(0 0 6px var(--cyan-primary, #00ffff));
-  transition: filter 0.25s ease;
-}
-
-.pulse-ring {
-  position: absolute;
-  inset: -2px;
-  border-radius: 50px;
-  border: 1.5px solid var(--cyan-primary, #00ffff);
-  animation: meta-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  pointer-events: none;
-}
-
-@keyframes meta-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-/* =========================================================
-   3. MODERN INVOICE HEADER & BRANDING
-   ========================================================= */
-.invoice-header {
-  text-align: center;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px dashed var(--panel-border, rgba(0, 255, 255, 0.28));
-  position: relative;
-}
-
-.invoice-logo {
-  width: 76px;
-  height: 76px;
-  object-fit: cover;
-  margin: 0 auto 10px auto;
-  display: block;
-  border-radius: var(--radius-md, 12px);
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.3));
-  box-shadow: 0 0 18px var(--cyan-glow, rgba(0, 255, 255, 0.3)), 0 4px 12px rgba(0, 0, 0, 0.6);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.invoice-logo:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 25px var(--cyan-primary, #00ffff);
-}
-
-.invoice-title {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
-  text-shadow: 0 0 10px var(--cyan-glow, rgba(0, 255, 255, 0.3));
-}
-
-.invoice-subtitle {
-  font-size: 0.82rem;
-  color: var(--text-primary, #e0ffff);
-  opacity: 0.8;
-  letter-spacing: 0.3px;
-}
-
-/* =========================================================
-   4. MODERN RECEIPT & CART SYSTEM
-   ========================================================= */
-#cart {
-  background: linear-gradient(145deg, rgba(0, 20, 40, 0.85), rgba(0, 10, 25, 0.95));
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.28));
-  border-radius: var(--radius-lg, 20px);
-  padding: 20px;
-  color: var(--cyan-primary, #00ffff);
-  font-family: var(--font-khmer);
-  backdrop-filter: var(--backdrop-blur, blur(16px));
-  -webkit-backdrop-filter: var(--backdrop-blur, blur(16px));
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 255, 255, 0.05);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#cart:hover {
-  border-color: rgba(0, 255, 255, 0.4);
-}
-
-#cart-list {
-  max-height: 360px;
-  overflow-y: auto;
-  margin-bottom: 16px;
-  padding-right: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* Custom Sleek Glass Scrollbar */
-#cart-list::-webkit-scrollbar {
-  width: 5px;
-}
-
-#cart-list::-webkit-scrollbar-track {
-  background: rgba(0, 8, 20, 0.4);
-  border-radius: 10px;
-}
-
-#cart-list::-webkit-scrollbar-thumb {
-  background: var(--panel-border, rgba(0, 255, 255, 0.3));
-  border-radius: 10px;
-  transition: background 0.2s ease;
-}
-
-#cart-list::-webkit-scrollbar-thumb:hover {
-  background: var(--cyan-primary, #00ffff);
-  box-shadow: 0 0 8px var(--cyan-primary, #00ffff);
-}
-
-/* Summary Card Container */
-.summary-section {
-  background: rgba(0, 255, 255, 0.04);
-  border: 1px solid rgba(0, 255, 255, 0.18);
-  border-radius: var(--radius-md, 12px);
-  padding: 16px;
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  color: var(--text-primary, #e0ffff);
-}
-
-.summary-line.grand-total {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #ffffff;
-  text-shadow: 0 0 12px var(--cyan-primary, #00ffff);
-  border-top: 1px dashed var(--panel-border, rgba(0, 255, 255, 0.28));
-  padding-top: 12px;
-  margin-top: 4px;
-}
-
-/* Multi-Currency Bank Display */
-#bank-area {
-  background: linear-gradient(135deg, rgba(0, 255, 255, 0.08), rgba(0, 255, 136, 0.05));
-  border: 1px solid rgba(0, 255, 255, 0.2);
-  border-radius: var(--radius-sm, 8px);
-  padding: 10px 14px;
-  text-align: center;
-  margin: 10px 0;
-}
-
-#riel-total {
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--text-accent, #00ff88);
-  text-shadow: 0 0 10px rgba(0, 255, 136, 0.45);
-  letter-spacing: 0.5px;
-}
-
-/* Primary Action Button */
-.btn-check {
-  width: 100%;
-  padding: 15px;
-  font-family: var(--font-khmer);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--bg-dark, #000814);
-  background: var(--cyan-primary, #00ffff);
-  border: none;
-  border-radius: var(--radius-md, 12px);
-  cursor: pointer;
-  box-shadow: 0 0 20px var(--cyan-glow, rgba(0, 255, 255, 0.35));
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  letter-spacing: 0.5px;
-}
-
-.btn-check:hover {
-  background: #ffffff;
-  box-shadow: 0 0 32px var(--cyan-primary, #00ffff);
-  transform: translateY(-2px);
-}
-
-.btn-check:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* =========================================================
-   5. MODERN HOLOGRAM MAP MODAL & CONTAINER
-   ========================================================= */
-.menu-bottom-container {
-  width: 100%;
-  margin-top: auto;
-  padding: 12px;
-  box-sizing: border-box;
-}
-
-.hologram-modal {
-  position: relative;
-  width: 100%;
-  background: linear-gradient(145deg, rgba(0, 20, 40, 0.8), rgba(0, 10, 25, 0.9));
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.3));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 18px;
-  border-radius: var(--radius-lg, 20px);
-  color: var(--cyan-primary, #00ffff);
-  font-family: var(--font-khmer);
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-sizing: border-box;
-}
-
-.hologram-modal:hover {
-  border-color: var(--cyan-primary, #00ffff);
-  box-shadow: 0 0 35px var(--cyan-glow, rgba(0, 255, 255, 0.4)), inset 0 0 20px rgba(0, 255, 255, 0.1);
-  transform: translateY(-2px);
-}
-
-.holo-title {
-  text-align: center;
-  margin-bottom: 14px;
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: 0.5px;
-  text-shadow: 0 0 12px var(--cyan-primary, #00ffff);
-  position: relative;
-  z-index: 2;
-  color: #ffffff;
-}
-
-.map-wrapper {
-  position: relative;
-  width: 100%;
-  height: 210px;
-  border-radius: var(--radius-md, 12px);
-  overflow: hidden;
-  z-index: 1;
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
-}
-
-.map-iframe {
-  border: 0;
-  width: 100%;
-  height: 100%;
-  filter: hue-rotate(170deg) invert(0.92) contrast(1.35) opacity(0.82);
-  transition: filter 0.3s ease;
-}
-
-.map-wrapper:hover .map-iframe {
-  filter: hue-rotate(170deg) invert(0.92) contrast(1.4) opacity(0.95);
-}
-
-.map-action-wrapper {
-  margin-top: 16px;
-  position: relative;
-  z-index: 2;
-}
-
-.btn-direction {
-  text-decoration: none;
-  background: var(--cyan-primary, #00ffff);
-  color: var(--bg-dark, #000814);
-  padding: 12px 16px;
-  border-radius: var(--radius-sm, 10px);
-  display: block;
-  text-align: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  box-shadow: 0 0 16px var(--cyan-glow, rgba(0, 255, 255, 0.35));
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  letter-spacing: 0.5px;
-}
-
-.btn-direction:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px var(--cyan-primary, #00ffff);
-  background: #ffffff;
-}
-
-/* Cyber Pulse Scanline Effect */
-.scan-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--cyan-primary, #00ffff), transparent);
-  box-shadow: 0 0 15px var(--cyan-primary, #00ffff), 0 0 5px #ffffff;
-  animation: scan-process 3.5s ease-in-out infinite;
-  z-index: 10;
-  pointer-events: none;
-}
-
-@keyframes scan-process {
-  0% { top: 0%; opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
-/* =========================================================
-   6. MODERN LAYOUT UTILITIES & ADMIN MODULES
-   ========================================================= */
-.flex-1 { 
-  flex: 1; 
-}
-
-.text-center-p20 { 
-  text-align: center; 
-  padding: 20px; 
-}
-
-.divider-cyan { 
-  border: 0; 
-  height: 1px; 
-  background: linear-gradient(90deg, transparent, var(--panel-border, rgba(0, 255, 255, 0.3)), transparent); 
-  margin: 16px 0; 
-}
-
-.text-red { 
-  color: var(--danger-red, #ff4d4d); 
-  text-shadow: 0 0 8px rgba(255, 77, 77, 0.4);
-}
-
-.bank-title { 
-  font-size: 0.9rem; 
-  opacity: 0.95; 
-  font-weight: 700;
-  color: var(--cyan-primary, #00ffff);
-}
-
-.bank-subtext { 
-  font-size: 0.75rem; 
-  opacity: 0.7; 
-  margin-top: 4px; 
-  color: var(--text-primary, #e0ffff);
-}
-
-/* Admin Panel Glassmorphism Modal Content */
-.admin-modal-content {
-  width: 100%;
-  max-width: 620px;
-  max-height: 82vh;
-  overflow-y: auto;
-  border-radius: var(--radius-lg, 20px);
-  background: linear-gradient(145deg, rgba(0, 20, 40, 0.95), rgba(0, 10, 25, 0.98));
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.3));
-  padding: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px var(--cyan-glow, rgba(0, 255, 255, 0.2));
-  box-sizing: border-box;
-}
-
-/* Custom Scrollbar for Admin Stock View */
-.admin-modal-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.admin-modal-content::-webkit-scrollbar-track {
-  background: rgba(0, 8, 20, 0.5);
-}
-
-.admin-modal-content::-webkit-scrollbar-thumb {
-  background: var(--panel-border, rgba(0, 255, 255, 0.3));
-  border-radius: 4px;
-}
-
-.admin-stock-list { 
-  margin-top: 20px; 
-  text-align: left; 
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.btn-admin-secret {
-  width: 100%;
-  padding: 12px 16px;
-  background: rgba(0, 255, 255, 0.05);
-  color: var(--text-primary, #e0ffff);
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.25));
-  border-radius: var(--radius-sm, 10px);
-  cursor: pointer;
-  font-family: var(--font-khmer);
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.btn-admin-secret:hover {
-  background: rgba(0, 255, 255, 0.18);
-  border-color: var(--cyan-primary, #00ffff);
-  color: #ffffff;
-  box-shadow: 0 0 15px var(--cyan-glow, rgba(0, 255, 255, 0.3));
-  transform: translateY(-1px);
-}
-
-/* =========================================================
-   7. RESPONSIVE MEDIA QUERIES (MOBILE, POS & DESKTOP)
-   ========================================================= */
-
-/* Handheld Android POS & Mobile Displays (<= 480px) */
-@media (max-width: 480px) {
-  #cart {
-    width: 100%;
-    border-radius: 0;
-    padding: 14px 12px;
-    border-left: none;
-    border-right: none;
-    box-shadow: none;
-  }
-
-  .invoice-logo { 
-    width: 55px; 
-    height: auto;
-  }
-  
-  .invoice-title { 
-    font-size: 1.05rem; 
-  }
-  
-  .invoice-subtitle { 
-    font-size: 0.72rem; 
-  }
-  
-  #cart-list { 
-    max-height: 200px; 
-  }
-  
-  .summary-line { 
-    font-size: 0.85rem; 
-  }
-  
-  .summary-line.grand-total { 
-    font-size: 1.05rem; 
-  }
-  
-  .btn-check { 
-    padding: 12px; 
-    font-size: 0.92rem; 
-  }
-
-  .hologram-modal {
-    width: 100% !important;
-    margin: 8px 0;
-    border-radius: var(--radius-md, 12px);
-    padding: 12px;
-  }
-
-  .map-wrapper { 
-    height: 150px !important; 
-  }
-
-  .holo-title { 
-    font-size: 0.98rem !important; 
-  }
-
-  .btn-direction {
-    padding: 10px;
-    font-size: 0.88rem;
-  }
-}
-
-/* Tablets & Industrial POS Terminals (481px to 1024px) */
-@media (min-width: 481px) and (max-width: 1024px) {
-  #cart {
-    width: 100%;
-    max-width: 580px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-
-  #cart-list { 
-    max-height: 280px; 
-  }
-
-  .hologram-modal {
-    width: 100% !important;
-    max-width: 580px;
-    margin: 14px auto;
-  }
-
-  .map-wrapper { 
-    height: 220px !important; 
-  }
-
-  .holo-title { 
-    font-size: 1.2rem !important; 
-  }
-}
-
-/* Widescreen Desktop Terminals & Monitors (>= 1025px) */
-@media (min-width: 1025px) {
-  #cart {
-    width: 380px;
-    min-width: 350px;
-    position: sticky;
-    top: 20px;
-    height: calc(100vh - 40px);
-  }
-
-  #cart-list {
-    flex-grow: 1;
-    max-height: none; /* Auto-expands to fill vertical viewport */
-  }
-
-  .hologram-modal {
-    width: 380px !important;
-    margin-left: 0;
-  }
-
-  .map-wrapper { 
-    height: 240px !important; 
-  }
-
-  .holo-title { 
-    font-size: 1.15rem !important; 
-  }
-}
-
-/* =========================================================
-   8. ULTRA-MODERN TOP HEADER & HUD ACTION BUTTONS
-   ========================================================= */
+/* ២. របារស្វែងរក និងប៊ូតុងសំឡេង */
 .top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 24px;
-  background: linear-gradient(180deg, rgba(0, 25, 50, 0.88) 0%, rgba(0, 15, 30, 0.78) 100%);
-  border-bottom: 1px solid var(--panel-border, rgba(0, 255, 255, 0.3));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(0, 255, 255, 0.15) inset;
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(0, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
 }
 
-/* Cyberpunk Search Input & Glow Field */
 #search-input {
-  width: 100%;
-  max-width: 320px;
-  padding: 11px 20px;
-  background: rgba(0, 10, 25, 0.75);
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.28));
-  border-radius: 50px;
-  color: var(--cyan-primary, #00ffff);
-  font-family: var(--font-khmer);
-  font-size: 0.9rem;
-  font-weight: 500;
-  outline: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
-  letter-spacing: 0.3px;
-}
-
-#search-input::placeholder {
-  color: rgba(0, 255, 255, 0.45);
-  font-size: 0.88rem;
-}
-
-#search-input:hover {
-  border-color: rgba(0, 255, 255, 0.5);
-  background: rgba(0, 15, 35, 0.85);
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--hologram-cyan);
+    background: rgba(0, 255, 255, 0.05);
+    color: white;
+    outline: none;
+    transition: 0.3s;
 }
 
 #search-input:focus {
-  border-color: var(--cyan-primary, #00ffff);
-  background: rgba(0, 20, 45, 0.95);
-  box-shadow: 0 0 20px var(--cyan-glow, rgba(0, 255, 255, 0.45)), inset 0 0 10px rgba(0, 255, 255, 0.15);
-  color: #ffffff;
+    box-shadow: var(--neon-glow);
 }
 
-/* HUD Interactive Action Button Cluster */
-.hud-action-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.btn-voice {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--hologram-cyan);
+    color: var(--hologram-cyan);
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-.btn-auth-open,
-.btn-analytics-open,
-.btn-ledger-open {
-  position: relative;
-  background: linear-gradient(135deg, rgba(0, 255, 255, 0.08) 0%, rgba(0, 20, 40, 0.4) 100%);
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.3));
-  color: var(--cyan-primary, #00ffff);
-  padding: 9px 18px;
-  border-radius: var(--radius-sm, 10px);
-  font-family: var(--font-khmer);
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  overflow: hidden;
-}
-
-/* Glowing Top Accent Marker on HUD Buttons */
-.btn-auth-open::before,
-.btn-analytics-open::before,
-.btn-ledger-open::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan-primary, #00ffff), transparent);
-  opacity: 0.6;
-  transition: opacity 0.25s ease;
-}
-
-.btn-auth-open:hover,
-.btn-analytics-open:hover,
-.btn-ledger-open:hover {
-  background: var(--cyan-primary, #00ffff);
-  color: var(--bg-dark, #000814);
-  border-color: var(--cyan-primary, #00ffff);
-  box-shadow: 0 0 20px var(--cyan-primary, #00ffff);
-  transform: translateY(-2px);
-}
-
-.btn-auth-open:hover::before,
-.btn-analytics-open:hover::before,
-.btn-ledger-open:hover::before {
-  opacity: 1;
-}
-
-.btn-auth-open:active,
-.btn-analytics-open:active,
-.btn-ledger-open:active {
-  transform: translateY(0) scale(0.97);
-  box-shadow: 0 0 10px var(--cyan-glow, rgba(0, 255, 255, 0.5));
-}
-
-/* Mobile & Android POS Responsive Adaptations (<= 600px) */
-@media (max-width: 600px) {
-  .top-bar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 14px;
-    gap: 12px;
-  }
-
-  #search-input {
-    max-width: 100%;
-    padding: 9px 16px;
-    font-size: 0.85rem;
-  }
-
-  .hud-action-group {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .btn-auth-open,
-  .btn-analytics-open,
-  .btn-ledger-open {
-    flex: 1;
-    padding: 10px 8px;
-    font-size: 0.8rem;
-  }
-}
-
-/* =========================================================
-   9. MODERN CATEGORY SCROLL BAR (SMOOTH GLASS TOUCH)
-   ========================================================= */
+/* ៣. របារប្រភេទម្ហូប */
 #category-bar {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 12px 20px;
-  background: rgba(0, 8, 16, 0.75);
-  border-bottom: 1px solid rgba(0, 255, 255, 0.12);
-  white-space: nowrap;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+    padding: 15px 20px;
+    display: flex;
+    gap: 12px;
 }
 
-/* Custom Sleek Scrollbar */
-#category-bar::-webkit-scrollbar {
-  height: 3px;
-}
-
-#category-bar::-webkit-scrollbar-track {
-  background: rgba(0, 8, 16, 0.5);
-}
-
-#category-bar::-webkit-scrollbar-thumb {
-  background: var(--panel-border, rgba(0, 255, 255, 0.3));
-  border-radius: 4px;
-}
-
-#category-bar::-webkit-scrollbar-thumb:hover {
-  background: var(--cyan-primary, #00ffff);
-}
-
-/* Category Pill Styling */
 .btn-cat {
-  background: rgba(0, 20, 40, 0.6);
-  border: 1px solid rgba(0, 255, 255, 0.2);
-  color: var(--text-primary, #e0ffff);
-  padding: 8px 18px;
-  border-radius: 50px;
-  font-family: var(--font-khmer);
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  display: inline-flex;
-  align-items: center;
-  user-select: none;
-}
-
-.btn-cat:hover {
-  background: rgba(0, 255, 255, 0.12);
-  border-color: var(--cyan-primary, #00ffff);
-  color: #ffffff;
-  transform: translateY(-1px);
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    transition: 0.3s;
 }
 
 .btn-cat.active {
-  background: var(--cyan-primary, #00ffff);
-  color: var(--bg-dark, #000814);
-  font-weight: 700;
-  border-color: var(--cyan-primary, #00ffff);
-  box-shadow: 0 0 16px var(--cyan-glow, rgba(0, 255, 255, 0.4));
+    background: var(--hologram-cyan);
+    color: black;
+    font-weight: bold;
+    border-color: var(--hologram-cyan);
+    box-shadow: var(--neon-glow);
 }
 
-/* =========================================================
-   10. MODERN PRODUCT GRID & MENU CARDS (1-ROW SINGLE STACK)
-   ========================================================= */
+/* ៤. តំបន់បញ្ជីមុខម្ហូប */
 #main-content {
-  position: relative;
-  z-index: 1;
-  padding: 16px 20px;
-  width: 100%;
-  box-sizing: border-box;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px 20px 20px;
 }
 
 #menu {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 12px;
-  width: 100%;
-  box-sizing: border-box;
+    flex: 3;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
 }
 
-/* Horizontal Full-Width Card Styling */
-.product-card {
-  position: relative;
-  background: rgba(0, 20, 40, 0.75);
-  border: 1px solid rgba(0, 255, 255, 0.25);
-  border-radius: var(--radius-md, 12px);
-  padding: 12px 18px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.05);
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
+.hologram-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    border-radius: var(--card-radius);
+    padding: 15px;
+    text-align: center;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    overflow: hidden;
 }
 
-.product-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--cyan-primary, #00ffff);
-  opacity: 0;
-  transition: opacity 0.25s ease;
+.hologram-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--hologram-cyan);
+    box-shadow: var(--neon-glow);
+    background: rgba(0, 255, 255, 0.08);
 }
 
-.product-card:hover {
-  border-color: var(--cyan-primary, #00ffff);
-  background: rgba(0, 35, 65, 0.9);
-  box-shadow: 0 0 22px rgba(0, 255, 255, 0.35), inset 0 0 15px rgba(0, 255, 255, 0.1);
-  transform: translateY(-2px);
+.scanline {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: rgba(0, 255, 255, 0.2);
+    animation: scan 4s linear infinite;
 }
 
-.product-card:hover::before {
-  opacity: 1;
-}
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
 
-/* Modern Image Container */
-.product-card img {
-  width: 64px !important;
-  height: 64px !important;
-  min-width: 64px !important;
-  min-height: 64px !important;
-  max-width: 64px !important;
-  max-height: 64px !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: cover !important;
-  border-radius: var(--radius-sm, 8px) !important;
-  border: 1px solid rgba(0, 255, 255, 0.3) !important;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(0, 255, 255, 0.2) !important;
-  margin: 0 !important;
-  flex-shrink: 0 !important;
-}
-
-.product-title {
-  color: #ffffff;
-  font-family: var(--font-khmer);
-  font-size: 0.98rem;
-  font-weight: 700;
-  margin: 0;
-  text-align: left;
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-}
-
-.product-price {
-  color: var(--text-accent, #00ff88);
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* =========================================================
-   RESPONSIVE ADJUSTMENTS (<= 600px)
-   ========================================================= */
-@media (max-width: 600px) {
-  .top-bar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px 14px;
-    gap: 10px;
-  }
-
-  #search-input {
-    max-width: 100%;
-    font-size: 0.85rem;
-    padding: 8px 14px;
-  }
-
-  .hud-action-group {
-    justify-content: space-between;
+.prod-img {
     width: 100%;
-  }
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
 
-  .btn-auth-open,
-  .btn-analytics-open,
-  .btn-ledger-open {
+.kh-name { font-weight: bold; font-size: 1em; margin-bottom: 5px; }
+.prod-price { color: var(--hologram-cyan); font-weight: bold; font-size: 1.2em; }
+
+/* ៥. ផ្ទាំងវិក្កយបត្រ (Invoice) */
+#cart {
     flex: 1;
-    justify-content: center;
-    padding: 8px 10px;
-    font-size: 0.78rem;
-  }
-
-  #category-bar {
-    padding: 8px 12px;
-    gap: 8px;
-  }
-
-  .btn-cat {
-    padding: 6px 14px;
-    font-size: 0.8rem;
-  }
-
-  #main-content {
-    padding: 10px 8px;
-  }
-
-  #menu {
-    gap: 8px !important;
-  }
-
-  .product-card {
-    padding: 10px 12px;
-    gap: 12px;
-  }
-
-  .product-card img {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-    max-width: 48px !important;
-    max-height: 48px !important;
-  }
-
-  .product-title {
-    font-size: 0.88rem;
-  }
-
-  .product-price {
-    font-size: 0.95rem;
-  }
+    min-width: 340px;
+    background: #0a0a1a;
+    border: 1px solid var(--hologram-cyan);
+    border-radius: var(--card-radius);
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    align-self: flex-start;
 }
 
-/* =========================================================
-   11. MODERN MODAL DIALOGS (PAYMENT, ADMIN, ANALYTICS & LEDGER)
-   ========================================================= */
+.invoice-header { text-align: center; margin-bottom: 15px; }
+
+#cart-list { max-height: 350px; overflow-y: auto; padding-right: 5px; }
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.grand-total {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: var(--hologram-cyan);
+    margin-top: 10px;
+}
+
+/* ៦. ផ្នែកបង់ប្រាក់តាមធនាគារ (Bank Area) */
+#bank-area {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px dashed var(--bank-gold);
+    background: rgba(255, 206, 0, 0.05);
+    text-align: center;
+    animation: pulseGold 2s infinite;
+}
+
+@keyframes pulseGold {
+    0%, 100% { border-color: var(--bank-gold); }
+    50% { border-color: #fff; box-shadow: 0 0 10px rgba(255, 206, 0, 0.2); }
+}
+
+#riel-total {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--bank-gold);
+    margin: 5px 0;
+}
+
+.btn-check {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--hologram-cyan);
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+.btn-check:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+/* ៧. ផ្ទាំងទូទាត់ (Modal) */
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 5, 15, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  box-sizing: border-box;
-  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
 }
 
 .modal-content {
-  background: linear-gradient(145deg, rgba(0, 20, 40, 0.95), rgba(0, 10, 25, 0.98));
-  border: 1px solid var(--panel-border, rgba(0, 255, 255, 0.3));
-  border-radius: var(--radius-lg, 20px);
-  padding: 28px 24px;
-  max-width: 480px;
-  width: 100%;
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.8),
-    0 0 30px var(--cyan-glow, rgba(0, 255, 255, 0.2)),
-    inset 0 0 15px rgba(0, 255, 255, 0.05);
-  text-align: center;
-  color: var(--cyan-primary, #00ffff);
-  font-family: var(--font-khmer);
-  position: relative;
-  overflow: hidden;
-  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  box-sizing: border-box;
-}
-
-@keyframes modalSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Neon Top Border Highlight */
-.modal-content::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan-primary, #00ffff), transparent);
+    background: #0f172a;
+    border: 2px solid var(--hologram-cyan);
+    border-radius: 25px;
+    padding: 30px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
 }
 
 .payment-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 20px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
 }
 
 .btn-pay {
-  background: rgba(0, 255, 255, 0.05);
-  border: 1px solid rgba(0, 255, 255, 0.2);
-  color: #ffffff;
-  padding: 14px 10px;
-  border-radius: var(--radius-sm, 10px);
-  font-family: var(--font-khmer);
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.btn-pay:hover,
-.btn-pay.aba {
-  background: var(--cyan-primary, #00ffff);
-  color: var(--bg-dark, #000814);
-  border-color: var(--cyan-primary, #00ffff);
-  box-shadow: 0 0 18px var(--cyan-glow, rgba(0, 255, 255, 0.4));
-  transform: translateY(-2px);
-}
+.btn-pay.aba { background: #003e52; border-color: #00ffff; }
 
 .modal-footer {
-  display: flex;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.btn-confirm,
-.btn-cancel {
-  flex: 1;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm, 10px);
-  font-family: var(--font-khmer);
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-confirm {
-  background: var(--text-accent, #00ff88);
-  color: var(--bg-dark, #000814);
-  box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
-}
-
-.btn-confirm:hover {
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
-  transform: translateY(-2px);
-}
-
-.btn-cancel {
-  background: rgba(255, 77, 77, 0.12);
-  border: 1px solid var(--danger-red, #ff4d4d);
-  color: var(--danger-red, #ff4d4d);
-}
-
-.btn-cancel:hover {
-  background: rgba(255, 77, 77, 0.25);
-  box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
-  transform: translateY(-2px);
-}
-
-/* =========================================================
-   12. MODERN FULL-PAGE AMBIENT LED BACKGROUND
-   ========================================================= */
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  background: #000814;
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(0, 255, 255, 0.15) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(0, 255, 136, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(0, 100, 255, 0.08) 0%, transparent 65%),
-    linear-gradient(180deg, #000814 0%, #001224 100%);
-  background-attachment: fixed;
-  color: var(--text-primary, #e0ffff);
-  font-family: var(--font-khmer);
-  position: relative;
-  overflow-x: hidden;
-}
-
-/* Dynamic Ambient LED Grid Mesh Overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: 
-    linear-gradient(rgba(0, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-  pointer-events: none;
-  z-index: 0;
-  animation: led-glow-pulse 6s ease-in-out infinite alternate;
-}
-
-@keyframes led-glow-pulse {
-  0% { 
-    opacity: 0.4; 
-    transform: scale(1); 
-  }
-  100% { 
-    opacity: 0.85; 
-    transform: scale(1.015); 
-  }
-}
-
-/* Mobile Header & Modal Responsive Optimization (<= 600px) */
-@media (max-width: 600px) {
-  .top-bar {
-    flex-direction: column;
-    align-items: stretch;
+    display: flex;
     gap: 10px;
-  }
-
-  .hud-action-group {
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .modal {
-    padding: 10px;
-  }
-
-  .modal-content {
-    padding: 20px 16px;
-    border-radius: var(--radius-md, 14px);
-  }
-
-  .payment-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .btn-pay {
-    padding: 12px;
-    font-size: 0.9rem;
-  }
+    margin-top: 20px;
 }
 
-/* =========================================================
-   13. MODERN SINGLE-COLUMN MENU LAYOUT (DESKTOP, MOBILE & POS)
-   ========================================================= */
-#main-content {
-  position: relative;
-  z-index: 1;
-  padding: 16px;
-  width: 100%;
-  box-sizing: border-box;
+.btn-confirm { flex: 2; padding: 12px; background: #27ae60; border: none; border-radius: 10px; color: white; cursor: pointer; font-weight: bold; }
+.btn-cancel { flex: 1; padding: 12px; background: #e74c3c; border: none; border-radius: 10px; color: white; cursor: pointer; }
+
+/* ៨. Loader & Admin */
+.loader {
+    border: 4px solid rgba(0,255,255,0.1);
+    border-left: 4px solid var(--hologram-cyan);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.btn-admin-secret {
+    position: fixed; bottom: 5px; right: 5px;
+    opacity: 0.1; background: none; border: none; color: white; cursor: pointer;
 }
 
-#menu {
-  display: grid !important;
-  grid-template-columns: 1fr !important; /* Single column stack across all screen sizes */
-  gap: 12px;
-  width: 100%;
-  box-sizing: border-box;
+/* ៩. Responsive */
+@media (max-width: 850px) {
+    #main-content { flex-direction: column; }
+    #cart { width: 100%; box-sizing: border-box; }
+    #menu { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Horizontal Glassmorphism Item Card */
-.product-card {
-  position: relative;
-  background: rgba(0, 20, 40, 0.75);
-  border: 1px solid rgba(0, 255, 255, 0.25);
-  border-radius: var(--radius-md, 12px);
-  padding: 12px 18px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.05);
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
+/* ១០. ប៊ូតុងបែបហូឡូក្រាម */
+.btn-holo {
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #00ffff, #00a8ff, #ff00ff);
+    color: white;
+    font-weight: bold;
+    border: none;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+    transition: 0.3s ease;
+    text-transform: uppercase;
 }
 
-.product-card:hover {
-  border-color: #00ffff;
-  background: rgba(0, 35, 65, 0.9);
-  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4), inset 0 0 15px rgba(0, 255, 255, 0.15);
-  transform: translateY(-2px);
+.btn-holo:hover {
+    filter: brightness(1.3);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
 }
 
-/* =========================================================
-   UNIVERSAL IMAGE & ICON SIZING FOR ID 1 THROUGH ID 150
-   ========================================================= */
-/* Targets all image elements inside menu cards including dynamic ID ranges 1-150 */
-.product-card img,
-.product-card [data-id],
-.product-card img[src*="logo"],
-.product-card img[src*="product"],
-.product-card img[src*="icon"],
-.product-card img[id^="product-img-"],
-.product-card img[id^="icon-"] {
-  width: 64px !important;
-  height: 64px !important;
-  min-width: 64px !important;
-  min-height: 64px !important;
-  max-width: 64px !important;
-  max-height: 64px !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: cover !important;
-  border-radius: var(--radius-sm, 8px) !important;
-  border: 1px solid rgba(0, 255, 255, 0.3) !important;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(0, 255, 255, 0.2) !important;
-  margin: 0 !important;
-  flex-shrink: 0 !important;
+/* ១១. ប៊ូតុងបិទបង្អួច */
+.btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--hologram-cyan);
+    color: var(--hologram-cyan);
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    box-shadow: var(--neon-glow);
 }
 
-/* Text Container Styling */
-.product-title {
-  color: #ffffff;
-  font-family: var(--font-khmer);
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0;
-  text-align: left;
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+/* ១២. ប្លង់ហូឡូក្រាម */
+.holo-frame {
+    border: 2px solid transparent;
+    border-image: linear-gradient(45deg, #00ffff, #ff00ff) 1;
+    border-radius: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
 }
 
-.product-price {
-  color: var(--text-accent, #00ff88);
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
-  white-space: nowrap;
-  flex-shrink: 0;
+/* ១៣ អក្សរបែបហូឡូក្រាម */
+.holo-text {
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    font-size: 1.5em;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
 }
 
-/* =========================================================
-   14. COMPACT MOBILE & ANDROID POS TERMINAL OPTIMIZATION (<= 600px)
-   ========================================================= */
-@media (max-width: 600px) {
-  #main-content {
-    padding: 8px;
-  }
+/* ១៤: LED Running Trace */
+.btn-pay.led-loading {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: none !important;
+}
 
-  #menu {
-    gap: 8px !important;
-  }
+.btn-pay.led-loading::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent, rgba(0, 255, 255, 0.1), var(--hologram-cyan));
+    animation: rotateLED 1.5s linear infinite;
+    z-index: -2;
+}
 
-  .product-card {
-    padding: 10px 12px;
-    gap: 12px;
-  }
+.btn-pay.led-loading::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #0f172a; /* Matches your modal-content background */
+    border-radius: inherit;
+    z-index: -1;
+}
 
-  /* Compact 48px Uniform Icon Sizing for Mobile Screens */
-  .product-card img,
-  .product-card [data-id],
-  .product-card img[src*="logo"],
-  .product-card img[src*="product"],
-  .product-card img[src*="icon"],
-  .product-card img[id^="product-img-"],
-  .product-card img[id^="icon-"] {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-    max-width: 48px !important;
-    max-height: 48px !important;
-  }
+@keyframes rotateLED {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
 
-  .product-title {
-    font-size: 0.88rem;
-  }
+/* ១៦: Flight Radar Hologram Skin */
+.flight-radar-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 15px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
 
-  .product-price {
-    font-size: 0.95rem;
-  }
+.flight-radar-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* Apply digital 'Night Vision' effect to the map */
+    filter: hue-rotate(180deg) invert(1) brightness(0.8) contrast(1.2);
+    opacity: 0.7;
+}
+
+/* Radar Sweep Effect overlay */
+.radar-sweep {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(rgba(0, 255, 255, 0.15) 0%, transparent 40%);
+    animation: radar-spin 4s linear infinite;
+    transform-origin: center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes radar-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
 }
